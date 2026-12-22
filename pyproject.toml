@@ -1,0 +1,38 @@
+[project]
+name = "autodirector"
+version = "0.1.0"
+description = "Neural CS2 auto director: learns which player POV to watch so the camera lands on kills."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "demoparser2>=0.38",
+    "polars>=1.0",
+    "pyarrow>=15",
+    "numpy>=1.26",
+    "torch>=2.7",
+    "tqdm>=4.66",
+    "matplotlib>=3.8",
+    "zstandard>=0.22",
+    "awpy>=3.3,<3.4",
+]
+
+[project.scripts]
+autodirector = "autodirector.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[build-system]
+requires = ["uv_build>=0.9.24,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]          # scripts/test_*.py drive a live CS2, never collect them
